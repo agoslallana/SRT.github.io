@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso SRT</title>
+    <!-- Incluir Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Enlazar Google Fonts para Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="SRT.css">
+
+</head>
+<body class="day-mode">
+    <!-- Navegación -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="logo">Curso SRT</div>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#conceptos">Conceptos</a>
+            </div>
+            <button id="mode-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <div id="background-image"></div>
+        <div class="hero-content">
+            <h1>
+                Curso Profesional
+                <span>Superintendencia de Riesgos del Trabajo</span>
+            </h1>
+            <p class="hero-subtitle">
+                Conceptos fundamentales de la prevención laboral
+            </p>
+            <div id="clock"></div>
+            <div id="greeting"></div>
+            <a href="#conceptos" class="cta-button">
+                Comenzar Aprendizaje
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección de conceptos -->
+    <section class="content-section" id="conceptos">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Conceptos Fundamentales</h2>
+            <p class="section-intro">
+                Explora los pilares fundamentales de la Superintendencia de Riesgos del Trabajo
+                y desarrolla tu expertise en prevención laboral.
+            </p>
+        </div>
+
+        <div class="concepts-grid">
+            <div class="concept-card blue" data-topic="higiene">
+                <i class="fas fa-hand-sparkles"></i>
+                <h3>Higiene Laboral</h3>
+            </div>
+            
+            <div class="concept-card green" data-topic="seguridad">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Seguridad Laboral</h3>
+            </div>
+            
+            <div class="concept-card purple" data-topic="lrt-objetivos">
+                <i class="fas fa-gavel"></i>
+                <h3>Objetivos de la LRT</h3>
+            </div>
+
+            <div class="concept-card purple" data-topic="lrt-sujetos">
+                <i class="fas fa-users"></i>
+                <h3>Sujetos de la LRT</h3>
+            </div>
+
+            <div class="concept-card orange" data-topic="srt">
+                <i class="fas fa-landmark"></i>
+                <h3>SRT</h3>
+            </div>
+            
+            <div class="concept-card red" data-topic="accidente-enfermedad">
+                <i class="fas fa-user-injured"></i>
+                <h3>Accidente y Enfermedad</h3>
+            </div>
+            
+            <div class="concept-card yellow" data-topic="itinere">
+                <i class="fas fa-road"></i>
+                <h3>Accidente In Itinere</h3>
+            </div>
+            
+            <div class="concept-card red" data-topic="causas-accidentes">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Causas de Accidentes</h3>
+            </div>
+
+            <div class="concept-card teal" data-topic="incapacidades">
+                <i class="fas fa-wheelchair"></i>
+                <h3>Tipos de Incapacidades</h3>
+            </div>
+
+            <div class="concept-card gray" data-topic="conceptos">
+                <i class="fas fa-low-vision"></i>
+                <h3>Riesgo, Peligro y Prevención</h3>
+            </div>
+
+            <div class="concept-card red" data-topic="actos-inseguros">
+                <i class="fas fa-user-slash"></i>
+                <h3>Actos Inseguros</h3>
+            </div>
+
+            <div class="concept-card red" data-topic="condiciones-inseguras">
+                <i class="fas fa-tools"></i>
+                <h3>Condiciones Inseguras</h3>
+            </div>
+
+            <div class="concept-card blue" data-topic="prevencion-riesgos">
+                <i class="fas fa-hands-helping"></i>
+                <h3>Prevención de Riesgos</h3>
+            </div>
+
+            <div class="concept-card green" data-topic="acciones">
+                <i class="fas fa-sync-alt"></i>
+                <h3>Acciones Correctivas y Preventivas</h3>
+            </div>
+
+            <div class="concept-card purple" data-topic="art">
+                <i class="fas fa-building"></i>
+                <h3>Función de las ART</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Night effects -->
+    <div id="night-sky"></div>
+
+    <!-- Modal -->
+    <div id="modal" style="display: none;">
+        <div id="modal-content" class="modal-content">
+            <!-- Modal content will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        // Data for the cards. This includes the topic title and static content.
+         const cardData = {
+            'higiene': {
+                title: 'Higiene Laboral',
+                colorClass: 'blue',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-book-open"></i></div>
+                            <h4 class="content-title">Concepto de Higiene Laboral</h4>
+                        </div>
+                        <p>La Higiene Laboral es un conjunto de normas y procedimientos tendientes a la protección de la integridad física y mental del trabajador, preservándolo de los riesgos de salud inherentes a las tareas del cargo y al ambiente físico donde se ejecutan. Está relacionada con el diagnóstico y la prevención de enfermedades ocupacionales a partir del estudio y control de dos variables: el hombre y su ambiente de trabajo, poseyendo un carácter eminentemente preventivo.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-bullseye"></i></div>
+                            <h4 class="content-title">Objetivos de la Higiene Laboral</h4>
+                        </div>
+                        <ul>
+                            <li>Eliminar las causas de las enfermedades profesionales.</li>
+                            <li>Reducir los efectos perjudiciales provocados por el trabajo en personas enfermas o portadoras de defectos físicos.</li>
+                            <li>Prevenir el empeoramiento de enfermedades y lesiones.</li>
+                            <li>Mantener la salud de los trabajadores.</li>
+                            <li>Aumentar la productividad por medio del control del ambiente de trabajo.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-check-circle"></i></div>
+                            <h4 class="content-title">Cómo se logran estos objetivos</h4>
+                        </div>
+                        <ul>
+                            <li>Educación de todos los miembros de la empresa, indicando los peligros existentes y enseñando cómo evitarlos.</li>
+                            <li>Manteniendo constante estado de alerta ante los riesgos existentes en la fábrica.</li>
+                            <li>Por estudios y observaciones de nuevos procesos o materiales que puedan utilizarse.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'seguridad': {
+                title: 'Seguridad Laboral',
+                colorClass: 'green',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-shield-alt"></i></div>
+                            <h4 class="content-title">Concepto de Seguridad Laboral</h4>
+                        </div>
+                        <p>La Seguridad Laboral es un conjunto de medidas técnicas, educacionales, médicas y psicológicas empleadas para prevenir accidentes, tendientes a eliminar las condiciones inseguras del ambiente y a instruir o convencer a las personas acerca de la necesidad de implementación de prácticas preventivas.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-info-circle"></i></div>
+                            <h4 class="content-title">Características principales</h4>
+                        </div>
+                        <ul>
+                            <li>Es responsabilidad de línea y una función de staff.</li>
+                            <li>Cada supervisor es responsable de los asuntos de seguridad de su área.</li>
+                            <li>El programa debe establecerse mediante la aplicación de medidas de seguridad adecuadas, llevadas a cabo por medio del trabajo en equipo.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-list-ol"></i></div>
+                            <h4 class="content-title">Áreas principales de actividad</h4>
+                        </div>
+                        <ul>
+                            <li>Prevención de accidentes.</li>
+                            <li>Prevención de robos.</li>
+                            <li>Prevención de incendios.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'lrt-objetivos': {
+                title: 'Objetivos y Ámbitos de la LRT',
+                colorClass: 'purple',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-bullseye"></i></div>
+                            <h4 class="content-title">Objetivos de la LRT (Art. 2)</h4>
+                        </div>
+                        <ul>
+                            <li>Reducir la siniestralidad laboral a través de la prevención de los riesgos derivados del trabajo.</li>
+                            <li>Reparar los daños derivados de accidentes de trabajo y de enfermedades profesionales, incluyendo la rehabilitación del trabajador damnificado.</li>
+                            <li>Promover la recalificación y la recolocación de los trabajadores damnificados.</li>
+                            <li>Promover la negociación colectiva laboral para la mejora de las medidas de prevención y de las prestaciones reparadoras.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-map-marked-alt"></i></div>
+                            <h4 class="content-title">Ámbito de aplicación</h4>
+                        </div>
+                        <p>El nuevo sistema prevé una cobertura total de todos los eventos dañosos originados en el trabajo u ocurridos por el hecho o en ocasión del trabajo, a cargo de las Aseguradoras de Riesgos del Trabajo (ART), a las que deben afiliarse en forma obligatoria todos los empleadores.</p>
+                    </div>
+                `
+            },
+            'lrt-sujetos': {
+                title: 'Sujetos de la LRT',
+                colorClass: 'purple',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-user-friends"></i></div>
+                            <h4 class="content-title">Sujetos de la LRT</h4>
+                        </div>
+                        <ul>
+                            <li><strong>Trabajador:</strong> Como sujeto de la prevención o como sujeto sometido a la curación, en razón de que ha sufrido las consecuencias de un accidente laboral o una enfermedad profesional.</li>
+                            <li><strong>Empleador:</strong> Como responsable directo de la prevención, y el sujeto obligado a contratar en forma obligatoria los servicios de una ART.</li>
+                            <li><strong>Aseguradoras de Riesgos del Trabajo (A.R.T.):</strong> Empresas creadas especialmente y de objeto único, que tendrán a su cargo todo el marco de las prestaciones en dinero y en especie del sistema a fin de asistir a los trabajadores damnificados.</li>
+                            <li><strong>Superintendencia de Riesgos del Trabajo (S.R.T.):</strong> Es el órgano de contralor autónomo, responsable de vigilar el cumplimiento de la legislación a todos los sujetos involucrados.</li>
+                            <li><strong>Ministerio de Trabajo y Seguridad Social (M.T.S.S.):</strong> Tiene a su cargo el manejo de la política social en materia de riesgos de trabajo.</li>
+                            <li><strong>Superintendencia de Seguros de la Nación (SSN):</strong> Controla a las ART como empresas.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-handshake"></i></div>
+                            <h4 class="content-title">Obligaciones de las partes</h4>
+                        </div>
+                        <ul>
+                            <li>Los empleadores, trabajadores y ART están obligados a adoptar las medidas previstas para prevenir eficazmente los Riesgos del Trabajo.</li>
+                            <li>Deben asumir compromisos para cumplir con las normas de Higiene y Seguridad en el Trabajo (Ley 19587).</li>
+                            <li>Se estipula la necesidad de implementar un Plan de Mejoramiento de las condiciones de Higiene y Seguridad.</li>
+                            <li>Las ART controlarán la ejecución de estos planes y están obligadas a denunciar los incumplimientos a la SRT.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'srt': {
+                title: 'Superintendencia de Riesgos del Trabajo (SRT)',
+                colorClass: 'orange',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-landmark"></i></div>
+                            <h4 class="content-title">Concepto</h4>
+                        </div>
+                        <p>La Superintendencia de Riesgos del Trabajo (SRT) es el órgano de contralor autónomo, responsable de vigilar el cumplimiento de la legislación a todos los sujetos involucrados, tanto asegurados como auto asegurados.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-tasks"></i></div>
+                            <h4 class="content-title">Funciones de la SRT</h4>
+                        </div>
+                        <ul>
+                            <li>Controlar el cumplimiento de las normas de higiene y seguridad en el trabajo.</li>
+                            <li>Supervisar y fiscalizar el funcionamiento de las ART.</li>
+                            <li>Imponer las sanciones previstas en la ley.</li>
+                            <li>Requerir la información necesaria para el cumplimiento de sus competencias.</li>
+                            <li>Dictar su reglamento interno, administrar su patrimonio, gestionar el Fondo de Garantía.</li>
+                            <li>Mantener el Registro Nacional de Incapacidades Laborales.</li>
+                            <li>Supervisar y fiscalizar a las empresas auto aseguradas y el cumplimiento de las normas de higiene y seguridad del trabajo en ellas.</li>
+                            <li>Efectuar investigaciones y sumarios y aplicar sanciones.</li>
+                            <li>Administrar fondos especiales para atender la insolvencia de empleadores o de ART que puedan entrar en liquidación.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'accidente-enfermedad': {
+                title: 'Accidente de Trabajo y Enfermedad Profesional',
+                colorClass: 'red',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-user-injured"></i></div>
+                            <h4 class="content-title">Accidente de Trabajo</h4>
+                        </div>
+                        <p>Se denomina accidente de trabajo al hecho súbito, generalmente violento y traumático, que se produce dentro del ámbito laboral o por el hecho o en ocasión del trabajo, y que lesiona física o psicológicamente al sujeto, y le produce una incapacidad.</p>
+                        <p>También se considera accidente de trabajo a todo acontecimiento súbito y violento, ocurrido por el hecho o en ocasión de trabajo, o en el trayecto entre el domicilio del trabajador y el lugar de trabajo, siempre y cuando el damnificado no hubiere interrumpido o alterado dicho trayecto por causas ajenas al mismo.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-stethoscope"></i></div>
+                            <h4 class="content-title">Enfermedad Profesional</h4>
+                        </div>
+                        <p>Son las enfermedades originadas ante la presencia de un agente hostil dentro del ambiente laboral que produce una incapacidad para trabajar, y que generalmente tiene lenta evolución. En la actualidad sólo son enfermedades profesionales las incluidas en un listado que forma parte de la reglamentación de la LRT (Decreto 658/96).</p>
+                    </div>
+                `
+            },
+            'itinere': {
+                title: 'Accidente In Itinere',
+                colorClass: 'yellow',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-road"></i></div>
+                            <h4 class="content-title">Definición</h4>
+                        </div>
+                        <p>Es el evento súbito, generalmente violento y traumático, que se produce en el trayecto entre el domicilio del trabajador y el lugar de trabajo, siempre y cuando el damnificado no hubiere interrumpido o alterado dicho trayecto por causas ajenas al trabajo.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-exchange-alt"></i></div>
+                            <h4 class="content-title">Modificaciones del trayecto</h4>
+                        </div>
+                        <p>El trabajador podrá declarar por escrito ante el empleador, y éste dentro de las setenta y dos (72) horas ante el asegurador, que el itinere se modifica por razones de:</p>
+                        <ul>
+                            <li>Estudio.</li>
+                            <li>Concurrencia a otro empleo.</li>
+                            <li>Atención de familiar directo enfermo y no conviviente.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'causas-accidentes': {
+                title: 'Causas de un accidente de trabajo',
+                colorClass: 'red',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-exclamation-triangle"></i></div>
+                            <h4 class="content-title">Causas Básicas</h4>
+                        </div>
+                        <p>Se dividen en factores personales y factores del trabajo.</p>
+                        <p><strong>Factores Personales:</strong></p>
+                        <ul>
+                            <li>Falta de conocimiento o de capacitación para desarrollar el trabajo encomendado.</li>
+                            <li>Falta de motivación o motivación inadecuada.</li>
+                            <li>Tratar de ahorrar tiempo o esfuerzo y/o evitar incomodidades.</li>
+                            <li>Existencia de problemas o defectos físicos o mentales.</li>
+                        </ul>
+                        <p><strong>Factores de Trabajo:</strong></p>
+                        <ul>
+                            <li>Falta de normas de trabajo o normas de trabajo inadecuadas.</li>
+                            <li>Diseño inadecuado de las máquinas y equipos.</li>
+                            <li>Desgaste de equipos y herramientas.</li>
+                            <li>Mantenimiento inadecuado a las máquinas y equipos.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-bolt"></i></div>
+                            <h4 class="content-title">Causas Inmediatas</h4>
+                        </div>
+                        <p>Se dividen en actos inseguros y condiciones inseguras. Son las manifestaciones directas que provocan el accidente.</p>
+                    </div>
+                `
+            },
+            'incapacidades': {
+                title: 'Tipos de Incapacidades',
+                colorClass: 'teal',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-user-clock"></i></div>
+                            <h4 class="content-title">Incapacidad Laboral Temporaria (ILT)</h4>
+                        </div>
+                        <p>Existe ILT cuando el daño sufrido por el trabajador le impida temporariamente la realización de sus tareas habituales.</p>
+                        <p><strong>Cesa por:</strong></p>
+                        <ul>
+                            <li>Alta médica.</li>
+                            <li>Declaración de Incapacidad Laboral Permanente.</li>
+                            <li>Transcurso de un año desde la primera manifestación invalidante.</li>
+                            <li>Muerte del damnificado.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-procedures"></i></div>
+                            <h4 class="content-title">Incapacidad Laboral Permanente (ILP)</h4>
+                        </div>
+                        <p>Es cuando el daño sufrido por el trabajador le ocasione una disminución permanente de su capacidad laboral.</p>
+                        <ul>
+                            <li><strong>ILP Total:</strong> Cuando la disminución de la capacidad laboral permanente sea igual o superior al 66%.</li>
+                            <li><strong>ILP Parcial:</strong> Cuando fuere inferior al 66%.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-wheelchair"></i></div>
+                            <h4 class="content-title">Gran Invalidez</h4>
+                        </div>
+                        <p>Se da cuando el trabajador con ILP total, necesite la asistencia continua de otra persona para realizar los actos elementales de su vida.</p>
+                    </div>
+                `
+            },
+            'conceptos': {
+                title: 'Riesgo, Peligro y Prevención',
+                colorClass: 'gray',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-low-vision"></i></div>
+                            <h4 class="content-title">Riesgo</h4>
+                        </div>
+                        <p>Es la probabilidad de que suceda un evento, impacto o consecuencia adversos. Se entiende también como la medida de la posibilidad y magnitud de los impactos adversos, siendo la consecuencia del peligro, y está en relación con la frecuencia con que se presente el evento.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-radiation"></i></div>
+                            <h4 class="content-title">Peligro</h4>
+                        </div>
+                        <p>Un peligro es una cosa o hecho que tiene la posibilidad de causar un daño físico o moral a una cosa inerte, o a un organismo vivo.</p>
+                        <ul>
+                            <li><strong>Peligro real:</strong> Cuando la capacidad de daño está en condiciones de provocar efectos de inmediato.</li>
+                            <li><strong>Peligro potencial:</strong> Cuando está latente, esperando que se den las condiciones para efectivizarse.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-hands-helping"></i></div>
+                            <h4 class="content-title">Prevención</h4>
+                        </div>
+                        <p>Disminuir la cantidad y gravedad de accidentes y enfermedades profesionales por medio de la prevención. El objetivo es detectarlos de manera tal que no sean causas de peligro para la salud psicofísica del trabajador.</p>
+                    </div>
+                `
+            },
+            'actos-inseguros': {
+                title: 'Actos Inseguros más frecuentes',
+                colorClass: 'red',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-user-slash"></i></div>
+                            <h4 class="content-title">Actos Inseguros</h4>
+                        </div>
+                        <p>Son las causas que dependen de las acciones del propio trabajador y que pueden dar como resultado un accidente.</p>
+                        <p><strong>Ejemplos:</strong></p>
+                        <ul>
+                            <li>Llevar a cabo operaciones sin previo adiestramiento/capacitaciones.</li>
+                            <li>Operar equipos sin autorización.</li>
+                            <li>Ejecutar el trabajo a velocidad no indicada.</li>
+                            <li>Bloquear o quitar dispositivos de seguridad.</li>
+                            <li>Limpiar, engrasar o reparar la maquinaria cuando se encuentra en movimiento.</li>
+                            <li>No usar los equipos de protección individual establecidos.</li>
+                            <li>Adoptar posturas incorrectas durante el trabajo.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'condiciones-inseguras': {
+                title: 'Condiciones Inseguras y Actos Inseguros',
+                colorClass: 'red',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-tools"></i></div>
+                            <h4 class="content-title">Condiciones Inseguras</h4>
+                        </div>
+                        <p>Son las causas que se derivan del medio en que los trabajadores realizan sus labores, y se refieren al grado de inseguridad que pueden tener los locales, maquinarias, los equipos y los puntos de operación.</p>
+                        <p><strong>Ejemplos:</strong></p>
+                        <ul>
+                            <li>Estructuras e instalaciones diseñadas, construidas o instaladas inadecuadamente.</li>
+                            <li>Falta de medidas de prevención y protección contra incendios.</li>
+                            <li>Protección inadecuada, deficiente o inexistente en maquinaria y equipos.</li>
+                            <li>Falta de orden y limpieza.</li>
+                            <li>Niveles de ruido excesivos.</li>
+                            <li>Iluminación inadecuada.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-user-slash"></i></div>
+                            <h4 class="content-title">Actos Inseguros</h4>
+                        </div>
+                        <p>Son las causas que dependen de las acciones del propio trabajador y que pueden dar como resultado un accidente.</p>
+                    </div>
+                `
+            },
+            'prevencion-riesgos': {
+                title: 'Prevención de Riesgos Laborales',
+                colorClass: 'blue',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-hands-helping"></i></div>
+                            <h4 class="content-title">Concepto</h4>
+                        </div>
+                        <p>La "Prevención de riesgos laborales" es la disciplina que busca promover la seguridad y salud física, psicológica y emocional de los trabajadores, mediante la identificación, evaluación y control de los peligros y riesgos asociados a un proceso productivo.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-bullseye"></i></div>
+                            <h4 class="content-title">Objetivos de la Prevención</h4>
+                        </div>
+                        <ul>
+                            <li>Evitar los riesgos en el trabajo.</li>
+                            <li>Evaluar los riesgos que no se puedan evitar.</li>
+                            <li>Combatir los riesgos en su origen (desde su raíz).</li>
+                            <li>Adaptar el trabajo a la persona.</li>
+                            <li>Sustituir los elementos peligrosos por aquellos que entrañen poco o ningún peligro.</li>
+                            <li>Planificar las actividades preventivas en la empresa.</li>
+                            <li>Dar las instrucciones debidas a los trabajadores.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'acciones': {
+                title: 'Acciones Correctivas y Preventivas',
+                colorClass: 'green',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-sync-alt"></i></div>
+                            <h4 class="content-title">Acción Correctiva</h4>
+                        </div>
+                        <p>Es aquella que llevamos a cabo para eliminar la causa de un problema. Las correcciones atacan los problemas que ya han sucedido.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-history"></i></div>
+                            <h4 class="content-title">Acción Preventiva</h4>
+                        </div>
+                        <p>Se anticipan a la causa, y pretenden eliminarla antes de su existencia. Evitan los problemas identificando los riesgos.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-balance-scale"></i></div>
+                            <h4 class="content-title">Diferencia principal</h4>
+                        </div>
+                        <p>Las acciones correctivas actúan después de que ocurra el problema, mientras que las acciones preventivas actúan antes de que ocurra el problema.</p>
+                    </div>
+                `
+            },
+            'art': {
+                title: 'Función de las ART',
+                colorClass: 'purple',
+                content: `
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-building"></i></div>
+                            <h4 class="content-title">Concepto</h4>
+                        </div>
+                        <p>Las Aseguradoras de Riesgos del Trabajo (ART) son empresas creadas especialmente y de objeto único, que tendrán a su cargo todo el marco de las prestaciones en dinero y en especie del sistema a fin de asistir a los trabajadores damnificados.</p>
+                    </div>
+                    <div class="content-box">
+                        <div class="content-header">
+                            <div class="icon-container"><i class="fas fa-chart-line"></i></div>
+                            <h4 class="content-title">Funciones y obligaciones de las ART</h4>
+                        </div>
+                        <ul>
+                            <li>Otorgar las prestaciones médicas y dinerarias a los trabajadores accidentados.</li>
+                            <li>Implementar planes de mejora y prevención en los lugares de trabajo.</li>
+                            <li>Denunciar ante la SRT los incumplimientos de sus afiliados de las normas de higiene y seguridad.</li>
+                            <li>Promover la prevención.</li>
+                            <li>Mantener un Registro de siniestralidad por establecimiento.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        const body = document.body;
+        const modeToggle = document.getElementById('mode-toggle');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modal-content');
+        const conceptsGrid = document.querySelector('.concepts-grid');
+
+        let currentTopic = null; // Variable para almacenar el tema actual del modal
+
+        // Función para alternar modo día/noche
+        const toggleMode = () => {
+            if (body.classList.contains('day-mode')) {
+                body.classList.replace('day-mode', 'night-mode');
+                modeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                body.classList.replace('night-mode', 'day-mode');
+                modeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        };
+
+// Función para mostrar el modal con el contenido de la tarjeta
+        const showCardModal = (topic) => {
+            currentTopic = topic; // Guardar el tema actual
+            const data = cardData[topic];
+            if (data) {
+                // Generar el contenido del modal
+                modalContent.innerHTML = `
+                    <button id="modal-close-btn" class="modal-close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div id="card-content">
+                        ${data.content}
+                    </div>
+                    <div class="flex justify-center mt-6">
+                        <button id="gemini-button" class="gemini-button">
+                            Pregunta a Gemini
+                        </button>
+                    </div>
+                    <div id="gemini-response" class="gemini-response hidden"></div>
+                `;
+                
+                // Añadir la clase de color al contenedor del modal
+                const contentBoxes = modalContent.querySelectorAll('.content-box');
+                contentBoxes.forEach(box => {
+                    box.classList.add(data.colorClass);
+                });
+
+                modal.style.display = 'flex';
+                
+                // Animación para el modal
+                setTimeout(() => modalContent.classList.add('show'), 50);
+
+                // Asignar eventos a los botones del modal
+                document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+                document.getElementById('gemini-button').addEventListener('click', () => askGemini(topic));
+            }
+        };
+        
+        // Función para cerrar el modal
+        const closeModal = () => {
+            modalContent.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                modalContent.innerHTML = '';
+            }, 300); // Coincide con la transición de CSS
+        };
+
+        // Función para convertir markdown de negritas a HTML
+        const markdownToHtml = (text) => {
+            // Reemplaza **texto** con <strong>texto</strong>
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        };
+
+        // Función para llamar a la API de Gemini
+        const askGemini = async (topic) => {
+            const geminiButton = document.getElementById('gemini-button');
+            const geminiResponseDiv = document.getElementById('gemini-response');
+            
+            // Deshabilitar el botón y mostrar el spinner
+            geminiButton.disabled = true;
+            geminiButton.innerHTML = `<span class="loading-spinner"></span> Cargando...`;
+            geminiResponseDiv.classList.remove('hidden');
+            geminiResponseDiv.innerHTML = `<p class="text-center">Generando respuesta...</p>`;
+
+            const apiKey = "AIzaSyDDNN55e8UrMna-w8ddD2jsjh1XW5J0x4g";
+
+            // Determinar el prompt basado en el tema de la tarjeta
+            const prompt = `Como experto en prevención de riesgos laborales y seguridad, resume el concepto de "${cardData[topic].title}" de forma concisa y profesional. Usa negritas para destacar los puntos clave.`;
+            
+            try {
+                let retryCount = 0;
+                const maxRetries = 3;
+                let response = null;
+
+                // Implementar retroceso exponencial para reintentar la llamada
+                while (retryCount < maxRetries) {
+                    try {
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                        const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        // Si la respuesta es exitosa, salir del bucle
+                        if (response.ok) {
+                            break;
+                        }
+
+                        // Si el error es de tipo HTTP, esperar antes de reintentar
+                        console.error(`Intento ${retryCount + 1} fallido con estado HTTP: ${response.status}`);
+                        const errorData = await response.text();
+                        console.error('Detalles del error:', errorData);
+
+                        retryCount++;
+                        if (retryCount < maxRetries) {
+                            const delay = Math.pow(2, retryCount) * 1000; // 1s, 2s, 4s...
+                            await new Promise(res => setTimeout(res, delay));
+                        }
+
+                    } catch (fetchError) {
+                        console.error(`Error de red en el intento ${retryCount + 1}:`, fetchError);
+                        retryCount++;
+                        if (retryCount < maxRetries) {
+                            const delay = Math.pow(2, retryCount) * 1000;
+                            await new Promise(res => setTimeout(res, delay));
+                        } else {
+                            throw fetchError;
+                        }
+                    }
+                }
+
+                // Si la respuesta final no es OK, lanzar un error
+                if (!response || !response.ok) {
+                    const errorDetails = await response.text();
+                    throw new Error(`Error en la respuesta de la API: ${response.status} - ${errorDetails}`);
+                }
+
+                const result = await response.json();
+                
+                let geminiText = "Lo siento, no pude generar una respuesta. Por favor, inténtalo de nuevo.";
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    let rawText = result.candidates[0].content.parts[0].text;
+                    // Convertir el markdown de negritas a HTML
+                    geminiText = markdownToHtml(rawText);
+                }
+
+                geminiResponseDiv.innerHTML = `
+                    <h4 class="font-bold text-lg mb-2">Explicación de Gemini:</h4>
+                    <p>${geminiText.replace(/\n/g, '<br>')}</p>
+                `;
+            } catch (error) {
+                console.error('Error final al llamar a la API de Gemini:', error);
+                geminiResponseDiv.innerHTML = `
+                    <p class="text-red-500">Ocurrió un error al obtener la respuesta. Por favor, asegúrate de haber insertado tu clave de API correctamente.</p>
+                `;
+            } finally {
+                // Restablecer el estado del botón
+                geminiButton.disabled = false;
+                geminiButton.innerHTML = `Pregunta a Gemini `;
+            }
+        };
+
+        // Event listener para el botón de modo
+        modeToggle.addEventListener('click', toggleMode);
+
+        // Event listener para las tarjetas de conceptos
+        conceptsGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.concept-card');
+            if (card) {
+                const topic = card.dataset.topic;
+                showCardModal(topic);
+            }
+        });
+
+        // Cierre del modal al hacer clic fuera del contenido
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Reloj y saludo
+        const updateClock = () => {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+            let greeting = '';
+            if (hours >= 5 && hours < 12) {
+                greeting = '¡Buenos días!';
+            } else if (hours >= 12 && hours < 19) {
+                greeting = '¡Buenas tardes!';
+            } else {
+                greeting = '¡Buenas noches!';
+            }
+            document.getElementById('greeting').textContent = greeting;
+        };
+
+        // Estrellas para el modo noche
+        const createStars = () => {
+            const nightSky = document.getElementById('night-sky');
+            if (nightSky) {
+                for (let i = 0; i < 100; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.top = `${Math.random() * 100}vh`;
+                    star.style.left = `${Math.random() * 100}vw`;
+                    star.style.animationDelay = `${Math.random() * 3}s`;
+                    nightSky.appendChild(star);
+                }
+            }
+        };
+
+        // Inicialización
+        updateClock();
+        setInterval(updateClock, 1000);
+        createStars();
+
+    </script>
+    <script>
+  // Detectar si es de noche para activar modo oscuro automático
+  function activarModoNocheAutomatico() {
+    const hora = new Date().getHours();
+    // Considero de noche entre las 19 (7pm) y las 6 (6am)
+    if (hora >= 19 || hora < 6) {
+      document.body.classList.add('night-mode');
+    } else {
+      document.body.classList.remove('night-mode');
+    }
+  }
+
+  // Ejecutar al cargar la página
+  window.addEventListener('DOMContentLoaded', activarModoNocheAutomatico);
+</script>
+</body>
+</html>
